@@ -1,0 +1,59 @@
+create table categories (
+    category_id   integer,
+    category_name text
+);
+
+create table customers (
+    customer_id  integer,
+    name         text,
+    email        text,
+    signup_date  date,
+    city         text,
+    state        text
+);
+
+create table products (
+    product_id    integer,
+    product_name  text,
+    category_id   integer,
+    price         numeric(12,2),
+    cost_price    numeric(12,2)
+);
+
+create table orders (
+    order_id        integer,
+    customer_id     integer,
+    order_status    text,
+    payment_method  text
+);
+
+create table order_items (
+    order_item_id  integer,
+    order_id       integer,
+    product_id     integer,
+    quantity       integer,
+    unit_price     numeric(12,2)
+);
+
+create table returns (
+    return_id      integer,
+    order_item_id  integer,
+    return_date    date,
+    refund_amount  numeric(12,2)
+);
+
+-- run all this in psqltool (terminal)
+\copy categories  from 'path_to_your_dataset'  csv header
+\copy customers   from 'path_to_your_dataset'   csv header
+\copy products    from 'path_to_your_dataset'    csv header
+\copy orders      from 'path_to_your_dataset'      csv header
+\copy order_items from 'path_to_your_dataset' csv header
+\copy returns     from 'path_to_your_dataset'     csv header
+
+
+select * from categories;
+select * from customers;
+select * from order_items;
+select * from orders;
+select * from products;
+select * from returns;
